@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Stick League 3D</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Three.js e Socket.io são carregados por CDN; o servidor Node só é necessário no online. -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+</head>
+<body>
+  <div id="game-root"></div>
+  <div id="hud" class="hidden">
+    <div class="score"><span id="blue-score">0</span><small> x </small><span id="orange-score">0</span></div>
+    <div id="clock">03:00</div>
+    <div id="boost-wrap"><span>BOOST</span><div><i id="boost-bar"></i></div></div>
+    <button id="pause-btn" class="small-btn">Ⅱ</button>
+  </div>
+
+  <main id="menu" class="overlay">
+    <section class="panel">
+      <div class="eyebrow">FUTEBOL ARCADE 3D</div>
+      <h1>STICK <b>LEAGUE</b></h1>
+      <p>Entre em campo. Domine a bola. Marque o gol.</p>
+      <button id="offline-btn" class="primary">Jogar Offline (vs Bots)</button>
+      <button id="online-btn" class="secondary">Jogar Online (Multiplayer)</button>
+      <div class="help">WASD / Setas: mover e virar · Espaço: pulo/dash · Shift: boost</div>
+      <div class="help mobile-help">No celular: use os controles na tela.</div>
+    </section>
+  </main>
+
+  <main id="difficulty" class="overlay hidden">
+    <section class="panel compact">
+      <h2>Escolha a dificuldade</h2>
+      <button class="primary difficulty" data-level="easy">Fácil</button>
+      <button class="primary difficulty" data-level="medium">Médio</button>
+      <button class="primary difficulty" data-level="hard">Difícil</button>
+      <button class="text-btn back-menu">Voltar</button>
+    </section>
+  </main>
+
+  <main id="online-panel" class="overlay hidden">
+    <section class="panel compact">
+      <h2>Multiplayer</h2>
+      <label>Seu nome<input id="player-name" maxlength="16" value="Jogador"></label>
+      <label>Código da sala<input id="room-code" maxlength="24" value="ARENA"></label>
+      <button id="join-btn" class="primary">Criar / Entrar na sala</button>
+      <p id="online-status">O servidor precisa estar ligado para jogar online.</p>
+      <button class="text-btn back-menu">Voltar</button>
+    </section>
+  </main>
+
+  <main id="pause-panel" class="overlay hidden">
+    <section class="panel compact">
+      <h2>Pausado</h2>
+      <button id="resume-btn" class="primary">Continuar</button>
+      <button id="quit-btn" class="text-btn">Sair para o menu</button>
+    </section>
+  </main>
+
+  <div id="touch-controls" class="hidden">
+    <div class="touch-left">
+      <button data-key="left">◀</button><button data-key="right">▶</button>
+      <button data-key="forward">▲</button><button data-key="back">▼</button>
+    </div>
+    <div class="touch-right">
+      <button data-key="boost">BOOST</button><button data-key="dash">DASH</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
